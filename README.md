@@ -1,101 +1,99 @@
 # QueleaGuard
 
-**AI/ML research project investigating the environmental, spatial, temporal, and rice-agricultural drivers of Red-billed Quelea (*Quelea quelea*) occurrence in and around the Ahero Rice Irrigation Scheme, Kisumu County, Kenya.**
+**Machine-learning modelling of Red-billed Quelea (*Quelea quelea*) occurrence in the Ahero landscape, Kisumu County, Kenya**
 
-[![Status](https://img.shields.io/badge/status-active%20research-yellow)]()
-[![Python](https://img.shields.io/badge/python-3.x-blue)]()
+QueleaGuard is an independent, open research project. It combines opportunistic occurrence records with environmental, agricultural and geospatial data to study how well machine-learning models can describe where Red-billed Quelea are recorded in and around the Ahero Rice Irrigation Scheme. The work is organised as three empirical papers and a set of open research artefacts (dataset, model, code); a systematic review is planned later.
 
-> **Project Motto:** *Predict Early. Protect Harvests.*
+**Status:** active research. The evaluation audit of the baseline model is complete. The next experimental protocol has not been developed, and no final model has been selected.
 
----
+## What the models estimate, and what they do not
 
-## What QueleaGuard Is
+- **Target:** recorded occurrence and habitat suitability. Presences are opportunistic, presence-only GBIF records; background points are other bird records from GBIF (an approximate target-group background, one draw, 1:1). "Absence" is never observed.
+- **Not:** confirmed occupancy, infestation probability, crop damage, or operational pest detection or early warning. No result in this repository supports those claims.
+- **Scope:** one landscape (the Ahero scheme plus a 50 km buffer, on a regular 5.5 km grid of 328 cells), with records from 2000 to 2026.
 
-Red-billed Quelea are one of the most numerous bird species on Earth and a major agricultural pest across sub-Saharan Africa. Farmers in Kenya's Ahero Irrigation Scheme currently rely on reactive control (scaring/culling after birds arrive) rather than any data-driven early warning.
-
-QueleaGuard investigates whether historical bird occurrence records, combined with environmental (rainfall, meteorology, vegetation, terrain, hydrology) and rice-agricultural data, can estimate *Quelea quelea* occurrence probability across a defined analysis extent around Ahero.
-
-**Important framing note:** this project models occurrence/habitat-suitability, not confirmed infestation or crop damage. The underlying data (GBIF/eBird) records where quelea have been seen, not where crop damage occurred. This distinction is treated as a hard scientific guardrail throughout the project - see `docs/assumptions_and_decision_log.md` and `docs/research_protocol_v2.md` for the full reasoning.
-
-## Current Status
-
-**This is an active research project, not a deployed system.** It began as a Ngao Labs Data Science & AI/ML Bootcamp capstone (presented successfully, August 2026) and has since been extended into a more ambitious, multi-level research architecture.
+## Current status
 
 | Component | Status |
 |---|---|
-| Study area definition (Ahero scheme, 50km analysis extent, 5.5km grid) | Complete |
-| Quelea occurrence data (GBIF/eBird, spatially matched) | Complete - 133 feature-complete presence records |
-| Pseudo-absence / background methodology (approximate Target-Group Background) | Complete, QC-verified - 133 records, month-stratified, presence-conflict-safe |
-| Environmental data (CHIRPS rainfall, ERA5-Land meteorology, MODIS NDVI, SRTM terrain, HydroRIVERS hydrology) | Complete and QC-verified for all records |
-| Exploratory data analysis (Level 1) | In progress |
-| Rice-agricultural data (Level 2) | Design/feasibility phase - see `docs/research_protocol_v2.md` |
-| Model training and validation | Not yet started |
-| Dataset and research publication | Planned, not yet started |
+| Integrated dataset | Assembled: 266 rows (133 presences, 133 background), 29 columns, `data/processed/modelling_dataset_final.csv`. Completeness, provenance, licensing and technical validation for publication are outstanding. |
+| Baseline spatial cross-validation | Audited. Protocol frozen; stages D, M0, R and M1 and the synthesis are complete (decision log Entries 020-027). |
+| Next experimental protocol (spatially structured validation, model comparison) | Not yet developed. |
+| Final model | None selected. |
+| Spatial and ecological analyses (Paper 3) | Research directions only; questions, methods and protocol still to be set. |
+| Publications and releases | Planned. Nothing has been submitted, accepted or deposited. |
 
-The project's Ngao Labs presentation used a snapshot dataset and model for demonstration purposes. **That presentation artifact is not the final research dataset or model** - see `docs/research_protocol_v2.md` for why, and for the current research architecture.
+## What the audit found
 
-## Research Architecture
+The audit asked what the baseline evaluation can and cannot support. Every statement below is traced to its evidence in [`docs/cv_audit_synthesis.md`](docs/cv_audit_synthesis.md).
 
-The project is organized into three progressively richer analytical levels:
+- The baseline's per-fold results are exactly reproducible from the committed code and data.
+- Presences are concentrated: two grid cells hold 87 of 133 presences, and 47 records repeat another record's coordinate and date.
+- Single sites dominate individual folds and strongly shape the fitted predictions: removing one 7-record site from training changes one fold's recall from 0.833 to 0.028.
+- The folds are spatial, not temporal, and are not independent in the sense of training-composition influence.
+- The baseline results therefore cannot support claims of generalisation across spatially separated areas, site-level generality, temporal or early-warning skill, or a reliable ranking of models or predictors. A cross-fold average is not a meaningful summary.
 
-1. **Level 1 - Quelea Ecology:** What spatial, environmental, and temporal conditions are associated with Quelea occurrence?
-2. **Level 2 - Quelea & Rice Agriculture:** Does the rice-agricultural landscape add explanatory information beyond general environmental conditions?
-3. **Level 3 - Integrated Model:** Does combining both improve occurrence estimation, and by how much?
+## Research programme
 
-Full research questions, hypotheses, feasibility audit, and data-gap analysis: [`docs/research_protocol_v2.md`](docs/research_protocol_v2.md).
+| Output | Planned destination | Status |
+|---|---|---|
+| Paper 1: dataset and data infrastructure | Scientific Data (alternative: Data in Brief) | Planned |
+| Paper 2: machine learning for occurrence modelling, spatial generalisation and environmental drivers | Ecological Informatics | Planned; follows the audit findings |
+| Paper 3: spatial and ecological analysis of occurrence | African Journal of Ecology | Planned; research questions not yet set |
+| Systematic review of AI for avian pest monitoring in Africa | Ecological Informatics or Computers and Electronics in Agriculture | Deferred |
+| Research dataset and archived software releases | Zenodo | Planned |
+| Model weights and model card | Hugging Face Model Hub | Planned; no model selected |
+| Code and experiments | GitHub (this repository) | Active |
+
+These are target destinations, not confirmed acceptances. The dataset release is not waiting for the modelling work to finish.
+
+## Data
+
+The dataset integrates occurrence records (GBIF), rainfall (CHIRPS), meteorology (ERA5-Land), vegetation (MODIS NDVI through AppEEARS), terrain (SRTM), hydrology (HydroSHEDS), rice distribution (Jiang et al. 2025) and OpenStreetMap scheme boundaries, with an AFCD cropland check. Per-source details, assumptions and known limits are in [`docs/dataset_feasibility_study.md`](docs/dataset_feasibility_study.md) and the decision log. The target is occurrence and habitat suitability.
+
+**Licensing and redistribution.** The source code is MIT-licensed (see `LICENSE`). The dataset and any model have no licence of their own yet: upstream licences apply, GBIF records carry per-record licences, and a licence review is outstanding. `data/raw/` currently contains GBIF-derived extracts; do not assume redistribution rights until that review is complete. Large external rasters and caches are git-ignored and must be regenerated from their original sources.
+
+## Repository layout
+```
+
+README.md, LICENSE, CITATION.cff, requirements.txt\
+&#x20;docs/        research protocols, the decision log, the audit synthesis and dataset studies (see below)\
+&#x20;data/        raw/ (GBIF-derived extracts), external/ (source data, large caches git-ignored),\
+&#x20;interim/ (placeholder), processed/ (the modelling dataset, folds and feature tables)\
+&#x20;src/         data acquisition, extraction, assembly and diagnostic scripts, and the audit scripts cv_audit\_\*.py\
+&#x20;reports/     milestone summaries and figures; reports/cv_audit/ holds the write-once audit outputs\
+&#x20;notebooks/   placeholder (no committed notebooks)\
+&#x20;models/      placeholder (no committed models)
+
+```
+
+## Reproducing the audit
+
+The audit scripts read the committed dataset, folds and baseline artefacts, verify their git blob IDs, and write each run to a new directory under `reports/cv_audit/` with a manifest. Run them in this order from the repository root:
+```
+
+python src/cv_audit_d.py\
+&#x20;python src/cv_audit_m0.py\
+&#x20;python src/cv_audit_r.py\
+&#x20;python src/cv_audit_m1.py
+
+```
+
+The committed runs used Python 3.14.3, numpy 2.5.1, pandas 3.0.5, scikit-learn 1.9.0 and scipy 1.18.0; each manifest records the exact versions. The R and M1 scripts are pinned to the committed M0 run directory. Because line endings differ across platforms, compare files by git blob ID and not by file hash. `requirements.txt` is an environment snapshot; a minimal pinned specification is still to be written.
 
 ## Documentation
 
-| Document | Purpose |
-|---|---|
-| `docs/project_charter.md` | Vision, mission, scope |
-| `docs/project_specification.md` | ML problem framing, deliverables |
-| `docs/data_and_methodology.md` | CRISP-DM workflow, feature engineering |
-| `docs/dataset_feasibility_study.md` | Per-source data catalogue and status |
-| `docs/research_protocol_v2.md` | Current - three-level research architecture, per-RQ feasibility audit |
-| `docs/assumptions_and_decision_log.md` | Numbered, chronological record of every methodological decision and its evidence (canonical source of truth) |
-| `docs/local_ecological_knowledge_and_hypotheses.md` | Locally-sourced hypotheses, strictly separated from methodology |
+- [`docs/research_protocol_v2.md`](docs/research_protocol_v2.md): the research architecture and questions.
+- [`docs/assumptions_and_decision_log.md`](docs/assumptions_and_decision_log.md): the decision record (Entries 001 onward).
+- [`docs/cv_audit_protocol_v1_2.md`](docs/cv_audit_protocol_v1_2.md): the frozen audit protocol.
+- [`docs/cv_audit_synthesis.md`](docs/cv_audit_synthesis.md): what the baseline evaluation can and cannot support.
+- [`docs/dataset_feasibility_study.md`](docs/dataset_feasibility_study.md), [`docs/level2_agricultural_datagap_analysis.md`](docs/level2_agricultural_datagap_analysis.md) and [`docs/local_ecological_knowledge_and_hypotheses.md`](docs/local_ecological_knowledge_and_hypotheses.md): data and domain studies.
+- The project charter, specification, technical architecture, methodology, roadmap and first research protocol are historical planning documents, marked as such and kept because the research record cites them.
 
-## Data Sources
+## Known limitations
 
-- **Occurrence:** GBIF (aggregating eBird and other sources)
-- **Rainfall:** CHIRPS v2.0 (~5.5km)
-- **Meteorology:** ERA5-Land (~9km), via Copernicus Climate Data Store
-- **Vegetation:** MODIS NDVI (MOD13Q1.061, 250m), via NASA AppEEARS
-- **Terrain:** CGIAR-CSI SRTM (90m)
-- **Hydrology:** HydroRIVERS + OpenStreetMap (Lake Victoria)
-- **Rice agriculture (proposed, Level 2):** Jiang et al. 2025, 20m Africa Rice Distribution Map (Zenodo, CC-BY-4.0)
+Presence-only and opportunistic records, a target-group background, a small number of occupied sites, one landscape and period, and a single baseline model family. The audit synthesis lists the limitations of the evaluation and of the audit itself.
 
-## Repository Structure
+## Licence, citation and contact
 
-```
-QueleaGuard/
-|-- docs/              Project documentation and decision log
-|-- data/
-|   |-- raw/           Raw GBIF pulls
-|   |-- external/      Cached third-party rasters/vectors (git-ignored where large)
-|   `-- processed/     Derived feature tables and assembled datasets
-|-- src/               Pipeline scripts (data acquisition, extraction, validation, EDA)
-|-- reports/           Milestone summaries and figures
-|-- notebooks/         (planned)
-`-- models/            (planned)
-```
-
-## Methodology Highlights
-
-- **Presence-background, not presence-absence:** occurrence data is presence-only; absences are approximated via Target-Group Background sampling (other-species effort proxy), explicitly documented as an approximation, not equivalent to confirmed absence.
-- **Evidence-first decision culture:** every non-trivial technical or methodological finding is logged with its evidence and reasoning before implementation, in `docs/assumptions_and_decision_log.md` (23+ entries as of the current phase).
-- **Multiple corrected methodological bugs**, each documented rather than silently patched - including a severe temporal sampling bias in the original pseudo-absence pool (root-caused to undocumented GBIF API pagination behavior) and a MODIS fill-value quality-filtering bug in NDVI extraction.
-- **Spatial cross-validation** is treated as mandatory, not optional, given documented spatial clustering in the occurrence data.
-
-## Project Owner
-
-- **Bernard Abuto** - data engineering, geospatial processing, ML implementation
-
-## Status of This README
-
-This README reflects the project's actual current state as of August 2026 and will be expanded (results, model performance, installation/usage guide, data dictionary, Responsible AI statement) as those become genuinely available - not before.
-
-## License
-
-TBD.
+Code: MIT (`LICENSE`). Cite the repository through `CITATION.cff`; no DOI has been issued yet. Questions and issues: https://github.com/benardabuto081/QueleaGuard/issues

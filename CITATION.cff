@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "QueleaGuard: machine-learning modelling of Red-billed Quelea occurrence in the Ahero landscape, Kenya"
+type: software
+authors:
+  - given-names: "Bernard"
+    family-names: "Abuto"
+repository-code: "https://github.com/benardabuto081/QueleaGuard"
+license: MIT
+abstract: "Research code for modelling recorded occurrence of Red-billed Quelea (Quelea quelea) in the Ahero landscape, Kisumu County, Kenya, from opportunistic occurrence records and environmental, agricultural and geospatial data, including a frozen audit of the baseline spatial cross-validation. The dataset and any model are not covered by the software licence and have no licence yet."
+keywords:
+  - Quelea quelea
+  - species distribution modelling
+  - presence-only data
+  - spatial cross-validation
+  - Kenya

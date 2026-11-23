@@ -808,3 +808,31 @@ Unweighted mean (sample SD) across folds: precision 0.783 (0.191), recall 0.602 
 **Logged by:** Project owner
 
 ---
+
+## Log Entry 028 - Repository Realignment: Removal of Ngao Labs Material and Bootcamp Legacy
+
+**Date:** 2026-11-21 (document date; the Git commit timestamp is the verifiable record)
+
+**Context:** QueleaGuard began during the Ngao Labs bootcamp under a different topic. The project owner abandoned the bootcamp objectives and the work continued as independent research aimed at publication. The repository still carried the bootcamp's deliverables and requirements, and this entry records their removal. The audit and the research record were preserved, and nothing in the dataset, the frozen protocol, the baseline results or the audit outputs was changed.
+
+**Audit before any change (read-only):** The public repository at 3588457 and the project owner's local checkout were inventoried. The local checkout matched the remote apart from one untracked, git-ignored notebook checkpoint. Findings: ten tracked paths existed only for the bootcamp presentation (slides, a demonstration model and dataset, an emergency-model notice, a training script, a restore script, a notebook); six planning documents and the README carried the bootcamp's institution, requirements mapping, submission checklist, portfolio and presentation language; nine acquisition scripts sent a User-Agent string containing the word capstone; eleven one-off scripts had patched documents that were already committed; and six placeholder files sat in folders that had content. No tracked file outside the ten artefacts referred to them.
+
+**Actions:**
+- Commit 5eae076 removed the ten bootcamp-presentation paths (all added on 2026-08-14), each verified by git blob ID: `presentation/` (slides in PDF and PPTX), `models/ngao_presentation/` (demonstration random forest and metadata), `data/processed/ngao_presentation_dataset.csv` (259 rows on the superseded month-skewed background), `notebooks/ngao_presentation_model_training.ipynb`, `docs/EMERGENCY_PRESENTATION_MODEL_TEMPORARY.md`, `src/train_ngao_presentation_models.py` and `src/ngao_restore_and_verify.py` (the AppEEARS task identifiers it printed remain in other scripts and in the bundle provenance). The local, ignored notebook checkpoint was deleted from disk.
+- Commit 5c6d954 edited 15 files. The charter, specification, roadmap, technical architecture and methodology documents received a historical-planning-document banner stating that they are superseded by `docs/research_protocol_v2.md`, the frozen audit protocol and the audit synthesis, and that wording such as infestation risk describes the original plan and not current claims. The charter lost its institution, group and duration lines and its capstone, portfolio and presentation language. The specification's requirements-mapping section and the roadmap's submission checklist were replaced by a note that they were removed. A phrase in the technical architecture, the methodology and the first research protocol was reworded. The nine acquisition scripts now send the User-Agent `QueleaGuard-Research/1.0`; this changes only the header sent to external servers.
+- This commit removes six placeholder files from populated folders (`data/external`, `data/processed`, `data/raw`, `docs`, `reports`, `src`), removes eleven one-off scripts that patched documents (`close_milestone_2.py`, `close_milestone_3.py`, `remove_faith_references.py`, `update_architecture.py`, `update_feasibility_meteorology.py`, `update_feasibility_meteorology2.py`, `update_feasibility_study.py`, `update_methodology.py`, `update_roadmap.py`, `update_roadmap_milestone3.py`, `update_specification.py`), moves `verify_spatial_folds.py` from the root to `src/`, rewrites `README.md` around the research programme, and adds `CITATION.cff` without a DOI or version.
+
+**Preserved deliberately:** The dataset and all processed tables; the frozen audit protocol; all audit outputs under `reports/cv_audit/`; the decision log (Entries 001-027 unchanged); Section 9 of the technical architecture (cited by the frozen protocol); the roadmap's phase definitions (cited in Entry 022); `docs/engineering_log.md` (cited in Entry 021); the duplicated NDVI file `data/external/appeears_ndvi_pa_v2_gap_45cells.csv`, which many scripts reference by name.
+
+**Decisions:** Git history was not rewritten. It still contains the removed bootcamp material and this entry names it; those two places are the only remaining references and are an intended exception, because the log, the synthesis and the run manifests cite commit identifiers that a rewrite would change. The README does not use the earlier tagline about predicting early, because the audit does not support early-warning claims.
+
+**Unresolved (not done in this realignment):**
+- A licence review of the GBIF-derived extracts in `data/raw/` and of every upstream source, before any dataset release; until then no redistribution rights should be assumed.
+- A minimal pinned environment specification (the current `requirements.txt` is a UTF-16 environment snapshot), tests and continuous integration, and contribution guidance.
+- Dedicated data documents (data dictionary, provenance, licensing), research overview and roadmap documents, and a data-management policy for large external files.
+- The planning files stored in the claude.ai project, which are outside the repository.
+- The next experimental protocol for Paper 2 and the research questions and protocol for Paper 3.
+
+**Logged by:** Project owner
+
+---
