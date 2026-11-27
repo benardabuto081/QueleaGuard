@@ -54,29 +54,27 @@ The dataset integrates occurrence records (GBIF), rainfall (CHIRPS), meteorology
 **Licensing and redistribution.** The source code is MIT-licensed (see `LICENSE`). The dataset and any model have no licence of their own yet: upstream licences apply, GBIF records carry per-record licences, and a licence review is outstanding. `data/raw/` currently contains GBIF-derived extracts; do not assume redistribution rights until that review is complete. Large external rasters and caches are git-ignored and must be regenerated from their original sources.
 
 ## Repository layout
+
 ```
-
-README.md, LICENSE, CITATION.cff, requirements.txt\
-&#x20;docs/        research protocols, the decision log, the audit synthesis and dataset studies (see below)\
-&#x20;data/        raw/ (GBIF-derived extracts), external/ (source data, large caches git-ignored),\
-&#x20;interim/ (placeholder), processed/ (the modelling dataset, folds and feature tables)\
-&#x20;src/         data acquisition, extraction, assembly and diagnostic scripts, and the audit scripts cv_audit\_\*.py\
-&#x20;reports/     milestone summaries and figures; reports/cv_audit/ holds the write-once audit outputs\
-&#x20;notebooks/   placeholder (no committed notebooks)\
-&#x20;models/      placeholder (no committed models)
-
+README.md, LICENSE, CITATION.cff, requirements.txt
+docs/        research protocols, the decision log, the audit synthesis and dataset studies (see below)
+data/        raw/ (GBIF-derived extracts), external/ (source data, large caches git-ignored),
+             interim/ (placeholder), processed/ (the modelling dataset, folds and feature tables)
+src/         data acquisition, extraction, assembly and diagnostic scripts, and the audit scripts cv_audit_*.py
+reports/     milestone summaries and figures; reports/cv_audit/ holds the write-once audit outputs
+notebooks/   placeholder (no committed notebooks)
+models/      placeholder (no committed models)
 ```
 
 ## Reproducing the audit
 
 The audit scripts read the committed dataset, folds and baseline artefacts, verify their git blob IDs, and write each run to a new directory under `reports/cv_audit/` with a manifest. Run them in this order from the repository root:
+
 ```
-
-python src/cv_audit_d.py\
-&#x20;python src/cv_audit_m0.py\
-&#x20;python src/cv_audit_r.py\
-&#x20;python src/cv_audit_m1.py
-
+python src/cv_audit_d.py
+python src/cv_audit_m0.py
+python src/cv_audit_r.py
+python src/cv_audit_m1.py
 ```
 
 The committed runs used Python 3.14.3, numpy 2.5.1, pandas 3.0.5, scikit-learn 1.9.0 and scipy 1.18.0; each manifest records the exact versions. The R and M1 scripts are pinned to the committed M0 run directory. Because line endings differ across platforms, compare files by git blob ID and not by file hash. `requirements.txt` is an environment snapshot; a minimal pinned specification is still to be written.
