@@ -836,3 +836,19 @@ Unweighted mean (sample SD) across folds: precision 0.783 (0.191), recall 0.602 
 **Logged by:** Project owner
 
 ---
+
+## Log Entry 029 - Post-Audit Direction and Pre-Specification of Stage F0 (Paper 2 Evaluation Design)
+
+**Date:** 2026-11-28 (document date; the Git commit timestamp is the verifiable record)
+
+**Context:** After the audit (Entries 020-027) and the repository realignment (Entry 028), the project owner accepted the recommended direction: build the evaluation yardstick for Paper 2 before comparing any models, and run the licence and provenance review for Paper 1 as a parallel track. The reason is the audit's finding that the baseline folds are dominated by single sites and that single training sites reshape other folds' predictions (synthesis ledger L2, L9, L10, L13), so model differences measured on those folds would mostly reflect how models treat a few sites. The research protocol v2 already requires spatial cross-validation for every Paper 2 model and lists the fold design as an open task (L1-RQ4, L1-RQ6, Level 3).
+
+**Decision:** Stage F0 decides, from counts only and before any model is fitted under it, which site-aware validation design is feasible. Its pre-specification is committed as `docs/paper2_evaluation_f0_prespecification.md` (version 1.0, frozen on commit). It fixes the candidate designs (cell-grouped K-fold, square spatial blocks, leave-one-presence-cell-out, each with buffers of 0, 2, 5, 10 and 20 km), the counts to report, four predeclared feasibility criteria with the `cell_0080` fold treated as a focal fold, an ordered selection rule with a fallback, and the outputs. F0 fits no model, computes no performance metric and does not touch the baseline, the dataset or the existing fold file.
+
+**Not decided here:** the primary and secondary metrics and their site weighting, the bootstrap, the pre-specified improvement threshold, the model families and the nested family, the comparison with random cross-validation, the treatment of exact repeats, and the handling of correlated predictors. These are fixed in a Paper 2 evaluation protocol after F0 and before any model is fitted under the selected design.
+
+**Next:** implement `src/p2_f0_feasibility.py` against this pre-specification, commit it, run it once, and log the result. The Paper 1 licence and provenance review is queued as the parallel track and has not started.
+
+**Logged by:** Project owner
+
+---
