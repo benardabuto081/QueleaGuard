@@ -880,3 +880,24 @@ Unweighted mean (sample SD) across folds: precision 0.783 (0.191), recall 0.602 
 **Logged by:** Project owner
 
 ---
+
+## Log Entry 031 - Paper 1 Licence Review, Part 1: GBIF Occurrence and Background Records
+
+**Date:** 2026-12-30 (document date; the Git commit timestamp is the verifiable record)
+
+**Context:** The committed raw files carry dataset keys but no licence field. Licences were retrieved from the GBIF API with ad hoc console commands that are not committed.
+
+**Results:**
+- 2532 distinct record keys (modelling dataset, Kisumu raw file, current effort pool) were requested individually; 2421 resolved and 111 did not (the failures shown were HTTP 404).
+- Of the 266 modelling records, 221 have a record-level licence. The other 45 no longer resolve by key: 44 belong to the eBird Observation Dataset (4fa7b334-ce0d-4e88-aaae-2e0c138d049e) and 1 to INSDC Sequences (d8cd16ba-bb74-4420-821e-083f2bac17c2).
+- Those 45 were assigned their dataset licence (CC BY 4.0). In both datasets the record-level licences that did resolve all equal the dataset licence.
+- A search for the 45 by dataset, coordinates, date and species was incomplete because of rate limiting; 22 searches that did run found no match. The reason these keys no longer resolve is not established.
+- Modelling records by licence: CC BY 4.0 = 172 (127 record basis, 45 dataset basis), CC BY-NC 4.0 = 90, CC0 = 4. The per-record table is data/processed/record_licences.csv.
+
+**Proposed, not yet applied:** release the compiled dataset under CC BY-NC 4.0 with the per-record licence column, keeping the frozen records unchanged. Journal acceptance of a non-commercial licence must be confirmed before submission.
+
+**Unresolved:** licences and redistribution terms of the other upstream sources (rainfall, meteorology, vegetation, terrain, hydrology, rice distribution, OpenStreetMap boundaries, cropland check); redistribution status of the raw GBIF extracts already in the repository.
+
+**Logged by:** Project owner
+
+---
