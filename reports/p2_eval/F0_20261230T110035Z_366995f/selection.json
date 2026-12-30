@@ -1,0 +1,60 @@
+{
+  "buffer_km": 0,
+  "design": "LOCO",
+  "param": 0,
+  "reason": "fallback: no CG-K or SB-L feasible at a buffer of 2 km or more",
+  "trace": [
+    {
+      "design": "CG",
+      "feasible_buffers_km": [],
+      "param": 5,
+      "usable_buffers_km": []
+    },
+    {
+      "design": "CG",
+      "feasible_buffers_km": [],
+      "param": 4,
+      "usable_buffers_km": []
+    },
+    {
+      "design": "CG",
+      "feasible_buffers_km": [],
+      "param": 6,
+      "usable_buffers_km": []
+    },
+    {
+      "design": "CG",
+      "feasible_buffers_km": [],
+      "param": 8,
+      "usable_buffers_km": []
+    },
+    {
+      "design": "SB",
+      "feasible_buffers_km": [],
+      "param": 10,
+      "usable_buffers_km": []
+    },
+    {
+      "design": "SB",
+      "feasible_buffers_km": [],
+      "param": 20,
+      "usable_buffers_km": []
+    },
+    {
+      "design": "SB",
+      "feasible_buffers_km": [],
+      "param": 40,
+      "usable_buffers_km": []
+    },
+    {
+      "design": "LOCO",
+      "feasible_buffers_km": [
+        0
+      ],
+      "param": 0,
+      "usable_buffers_km": [
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+Paper 2 evaluation design, stage F0 run F0_20261230T110035Z_366995f
+HEAD 366995ff05dc846b0b44e47c9e650f2a666ba40d
+
+Feasibility (Y = feasible under F1-F4 with the focal-fold exemption; LOCO uses the pooled F2 reading):
+buffer_km    0  2  5  10 20
+design param               
+CG     4      n  n  n  n  n
+       5      n  n  n  n  n
+       6      n  n  n  n  n
+       8      n  n  n  n  n
+LOCO   0      Y  n  n  n  n
+SB     10     n  n  n  n  n
+       20     n  n  n  n  n
+       40     n  n  n  n  n
+
+LOCO strict per-unit F2 reading (reported only):
+ buffer_km feasible_strict  units_without_background    F3
+         0           False                      12.0  True
+         2           False                      12.0 False
+         5           False                      12.0 False
+        10           False                      12.0 False
+        20           False                      12.0 False
+
+Seeded replicates, share of 20 assignments feasible:
+buffer_km   0    2    5    10   20
+K                                 
+4          0.0  0.0  0.0  0.0  0.0
+5          0.0  0.0  0.0  0.0  0.0
+6          0.0  0.0  0.0  0.0  0.0
+8          0.0  0.0  0.0  0.0  0.0
+
+SELECTED: LOCO param=0 buffer_km=0 (fallback: no CG-K or SB-L feasible at a buffer of 2 km or more)
+Trace: CG5: feasible []; CG4: feasible []; CG6: feasible []; CG8: feasible []; SB10: feasible []; SB20: feasible []; SB40: feasible []; LOCO0: feasible [0]
+
+Selected design, per fold:
+ fold  test_presences  test_background  presence_cells  largest_cell_share  buffer_cost  test_outside_training_range_share  contains_focal_cell  contains_second_cell
+    0               5                1               1                 1.0          0.0                              0.000                False                 False
+    1               1                0               1                 1.0          0.0                              0.000                False                 False
+    2               1                0               1                 1.0          0.0                              0.000                False                 False
+    3               2                2               1                 1.0          0.0                              0.500                False                 False
+    4               2                3               1                 1.0          0.0                              0.000                False                 False
+    5               3                3               1                 1.0          0.0                              0.333                False                 False
+    6              60                2               1                 1.0          0.0                              0.000                 True                 False
+    7               2                1               1                 1.0          0.0                              0.000                False                 False
+    8               7                0               1                 1.0          0.0                              1.000                False                 False
+    9               6                2               1                 1.0          0.0                              0.000                False                 False
+   10               2                0               1                 1.0          0.0                              0.000                False                 False
+   11               4                0               1                 1.0          0.0                              0.000                False                 False
+   12               1                0               1                 1.0          0.0                              1.000                False                 False
+   13              27                0               1                 1.0          0.0                              0.037                False                  True
+   14               1                0               1                 1.0          0.0                              0.000                False                 False
+   15               1                0               1                 1.0          0.0                              0.000                False                 False
+   16               1                0               1                 1.0          0.0                              0.000                False                 False
+   17               1                0               1                 1.0          0.0                              0.000                False                 False
+   18               4                0               1                 1.0          0.0                              0.000                False                 False
+   19               2                1               1                 1.0          0.0                              0.000                False                 False
+
+Failed non-fatal checks: none
