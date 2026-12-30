@@ -852,3 +852,31 @@ Unweighted mean (sample SD) across folds: precision 0.783 (0.191), recall 0.602 
 **Logged by:** Project owner
 
 ---
+
+## Log Entry 030 - Paper 2 Evaluation Design, Stage F0 Results: Selected Design Is Leave-One-Presence-Cell-Out
+
+**Date:** 2026-12-30 (document date; the Git commit timestamp is the verifiable record)
+
+**Context:** Stage F0 of the Paper 2 evaluation design (pre-specification `docs/paper2_evaluation_f0_prespecification.md`, Entry 029) was executed once, counts only, with no model fitted. The script `src/p2_f0_feasibility.py` (blob 054ca49b3a15c61ea5a750e82e8ee6f937ec7c11) was committed as 366995ff05dc846b0b44e47c9e650f2a666ba40d before the run; the first push attempt failed with a network error and was repeated, and F0 was run only after the script was on `origin/main`. The run wrote 9 files to `reports/p2_eval/F0_20261230T110035Z_366995f/`. The manifest records HEAD 366995ff05dc846b0b44e47c9e650f2a666ba40d, the script blobs `src/cv_audit_common.py` fe650f301938dd58ee3dc3cb615c2275a5569c4e and `src/p2_f0_feasibility.py` 054ca49b3a15c61ea5a750e82e8ee6f937ec7c11, pandas 3.0.5, numpy 2.5.1 and geopandas 1.1.4. All 26 assertions passed: the dataset identity gates, 20 presence-bearing cells, 60 presences and 2 background records in `cell_0080`, every cell-grouped and block design partitioning all 266 records, LOCO units covering all 133 presences, and unchanged protected files.
+
+**Testing disclosure:** The script was tested in an exploratory scratch environment on the committed inputs before the official run, and that test printed the same results. No criterion, threshold, buffer, seed or rule of the pre-specification was changed after any output was seen. One ambiguity in the frozen text was identified by reading it, before any output existed: it assesses LOCO units on F2 (at least 10 background records) per unit, yet 12 of the 20 units have no background, so LOCO could never be feasible while the fallback speaks of the largest feasible buffer for LOCO. The script therefore assesses LOCO F2 on the pooled test background, which is how a pooled evaluation uses it, and reports the strict per-unit reading beside it.
+
+**Results (established = computed by the F0 script from the committed dataset in the official run):**
+- No cell-grouped K-fold (K = 4, 5, 6, 8) and no square-block design (side 10, 20, 40 km) satisfies F1-F4 at any buffer of 0, 2, 5, 10 or 20 km. None of the 80 seeded cell-grouped assignments (20 for each K) is feasible at any buffer.
+- Why, for the deterministic five-fold design at no buffer: the focal fold holds `cell_0080` alone (60 presences, 26 background); `cell_0156` then forms a second single-cell fold (27 presences, 26 background, one presence cell, largest-cell share 1.0), which the focal exemption does not cover and which fails F1 and F4; the other three folds hold 16, 15 and 15 presences in 6 cells each. With a 2 km buffer one fold loses 53 percent of its training presences (55 of 117 retained) because the 60-presence cluster lies within 2 km of its test cells, so F3 fails. The 20 km square blocks satisfy F1 at every buffer but fail F4 (and F3 beyond 5 km).
+- Leave-one-presence-cell-out is feasible at no buffer under the pooled reading of F2. At 2 km one unit (3 presences) exceeds the buffer-cost limit (0.462, with 70 of 130 training presences retained), so no buffer of 2 km or more is feasible. Under the strict per-unit reading F2 fails at every buffer, because 12 of the 20 units have no background records.
+- Selection under the frozen rule: no cell-grouped or block design is feasible at a buffer of 2 km or more, so the fallback applies: **leave-one-presence-cell-out with pooled out-of-fold evaluation and no buffer (0 km)**. The 20 units contain 133 presences (unit sizes 1 to 60, with `cell_0080` at 60 and `cell_0156` at 27), and the fold assignment is committed in `selected_fold_assignment.csv`.
+
+**Interpretation limits:**
+- F0 shows which designs satisfy the predeclared operational criteria; it does not show that the selected design is adequate. With no buffer, the records of cells adjacent to a held-out cell stay in training, and the audit found predictor autocorrelation over 2-20 km (Entry 024), so leave-one-cell-out at 0 km can still be optimistic about generalisation to spatially separated areas.
+- Per-unit ROC-AUC is impossible for most units (no background in 12 of 20, and single-cell test sets), so evaluation must use pooled predictions from 20 differently fitted models, whose probabilities are not strictly comparable.
+- Two units, `cell_0080` and `cell_0156`, hold 87 of 133 presences and will dominate any pooled presence-weighted metric.
+- The criteria were fixed before the run and turned out to be unsatisfiable for grouped K-fold with two dominant cells; they are not revised.
+
+**Proposals for the Paper 2 evaluation protocol (not decisions; to be fixed before any model is fitted):** report pooled metrics with equal weight per presence cell and with and without the two dominant cells; evaluate the same leave-one-cell-out design at buffers of 2, 5, 10 and 20 km as a sensitivity analysis, flagging units that exceed the buffer-cost limit, and report performance by distance from the held-out record to the nearest training presence; use a cluster bootstrap by cell; and keep one fold assignment for every model in the nested family. These follow Entry 029 and the research protocol v2 and are not yet specified.
+
+**What F0 does not establish:** that any model discriminates presences from background under leave-one-cell-out; the metrics, thresholds, model families or improvement criterion of Paper 2; or that the selected design removes spatial dependence.
+
+**Logged by:** Project owner
+
+---
