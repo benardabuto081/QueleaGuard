@@ -927,3 +927,28 @@ Unweighted mean (sample SD) across folds: precision 0.783 (0.191), recall 0.602 
 **Logged by:** Project owner
 
 ---
+
+## Log Entry 034 - Paper 2 Evaluation Results
+
+**Date:** 2026-12-31 (document date; the Git commit timestamp is the verifiable record)
+
+**Context:** The runner was run once at HEAD 33e31139f0fa7d7b0598df1a3dd91060321f77dc under protocol version 1.1. Outputs are in reports/p2_eval/P_20261231T191723Z_33e3113/.
+
+**Pre-specified verdicts (primary design P, logistic regression, cell-weighted AUC, 95% intervals):**
+- M1 better than chance: not shown (0.387; 0.205 to 0.606).
+- M3 minus M1 (adding rice): inconclusive (0.102; -0.003 to 0.237).
+- M3 minus M2 (adding environment to rice): not improved (-0.143; -0.343 to 0.044).
+
+**Secondary design EXT (reported beside P, disagrees on the first question):** M1 0.806 (0.730 to 0.880); M3-M1 0.019 and M3-M2 0.054, both inconclusive.
+
+**Exploratory:** M2 minus M0 under P was 0.292 (0.114 to 0.497). M3 minus M1 had an interval above zero in some sensitivity analyses (recent records, exact repeats, 2 km buffer); these carry no verdict. Random 10-fold cross-validation of M1 averaged 0.833 (LR), 0.879 (RF) and 0.841 (GB). Many buffer folds exceeded the 0.30 buffer-cost limit.
+
+**Post hoc (not pre-specified; computed from predictions.csv with code not committed):** within EXT, LR M1 scored 0.385 against the 15 background records tested under P and 0.860 against the 118 added ones. Median elevation is 1134 m for presences, 1144 m for the 15 and 1575 m for the 118.
+
+**Interpretation:** the high EXT and random cross-validation scores mainly reflect the contrast between presences and higher-elevation background. No discrimination within the presence area was demonstrated for the pre-specified environment model. The gap between random cross-validation and P is not a measure of spatial leakage alone, because the two score different background records; random cross-validation and EXT differ far less. Elevation cannot be read as an ecological driver: it may reflect where observers recorded birds.
+
+**Decision:** the pre-specified verdicts stand. No model is selected, and no predictor or design is changed in response to these results.
+
+**Logged by:** Project owner
+
+---
