@@ -952,3 +952,20 @@ Unweighted mean (sample SD) across folds: precision 0.783 (0.191), recall 0.602 
 **Logged by:** Project owner
 
 ---
+
+## Log Entry 035 - Paper 1 Licence Review, Part 2: Upstream Geospatial Sources
+
+**Date:** 2026-12-31 (document date; the Git commit timestamp is the verifiable record)
+
+**Findings:**
+- Elevation and slope derive from CGIAR-CSI SRTM tiles (src/download_srtm_tiles.py). The CGIAR-CSI terms prohibit redistribution without written permission from CIAT. Derived terrain values are already in this public repository.
+- Rice map (Zenodo 10.5281/zenodo.13729353): CC BY 4.0.
+- HydroRIVERS: distributed under the HydroSHEDS licence agreement; attribution wording still to be taken from the technical documentation.
+- OpenStreetMap (Lake Victoria, scheme boundary): ODbL. Whether dist_to_water_m and within_scheme_boundary form a derivative database, which would conflict with a CC BY-NC release, is unresolved.
+- CHIRPS, ERA5-Land, MODIS NDVI and AFCD: not yet verified.
+
+**Decision:** request permission from CIAT for the derived terrain values. If it is refused or not answered before release, derive elevation and slope from a NASA SRTM product after confirming its terms, and report the differences. The dataset used for Paper 2 is not altered.
+
+**Logged by:** Project owner
+
+---
