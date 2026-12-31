@@ -915,3 +915,15 @@ Unweighted mean (sample SD) across folds: precision 0.783 (0.191), recall 0.602 
 **Logged by:** Project owner
 
 ---
+
+## Log Entry 033 - Paper 2 Protocol Amendment 1: Class-Balanced Training Folds
+
+**Date:** 2026-12-31 (document date; the Git commit timestamp is the verifiable record)
+
+**Context:** The runner was tested on copies of the data in which every predictor was replaced by random noise, keeping the real labels and cells. No model was fitted on the real predictors. The test showed pooled out-of-fold AUC well below 0.5.
+
+**Decision:** adopt Amendment 1 of docs/paper2_evaluation_protocol.md: balance the classes by weighting in every training fit.
+
+**Logged by:** Project owner
+
+---

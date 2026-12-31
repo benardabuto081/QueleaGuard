@@ -87,3 +87,13 @@ All models, algorithms and sensitivity analyses are reported, whatever the resul
 ## 10. Limitations
 
 At 0 km, neighbouring cells remain in training, so results can be optimistic about spatially separate areas. P rests on 15 background records, so intervals are expected to be wide and verdicts may be inconclusive. Two cells hold 87 of 133 presences. All folds lie in one landscape and share years, so nothing here supports transfer or forecasting.
+
+## Amendment 1 (version 1.1): class balance within training folds
+
+**Made:** 2026-12-31, after the runner was tested on random predictors and before any model was fitted on the real predictors.
+
+**Problem:** holding out a cell changes the presence share of the training set, so held-out presences from presence-rich cells receive systematically lower scores. With noise predictors and the real labels and cells, mean unweighted pooled AUC for logistic regression was 0.36 under P and 0.28 under EXT instead of about 0.5.
+
+**Change:** every training fit, in all designs and sensitivity analyses, weights records so that the two classes have equal total weight. With exact-repeat weighting, balancing is applied after it. This replaces "no class weighting" in Section 3. Nothing else changes.
+
+**Effect on noise predictors:** mean cell-weighted AUC was 0.49 (P) and 0.49 (EXT) for logistic regression (100 draws) and 0.49 and 0.51 for random forest (5 draws, 50 trees). Unweighted AUC was 0.49 and 0.48 for logistic regression and 0.44 and 0.43 for random forest. A downward bias therefore remains for tree models, mainly in unweighted AUC.
