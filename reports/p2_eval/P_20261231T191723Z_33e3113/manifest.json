@@ -1,0 +1,18 @@
+{
+  "analysis_id": "P2",
+  "head": "33e31139f0fa7d7b0598df1a3dd91060321f77dc",
+  "utc": "20261231T191723Z",
+  "blobs": {
+    "data/processed/modelling_dataset_final.csv": "60e1fd7654bc20322fdc2c00c32a2ef95d117a87",
+    "reports/p2_eval/F0_20261230T110035Z_366995f/selected_fold_assignment.csv": "8dd8b7af9b61213703cac8a5ea8e152f66e3008d",
+    "reports/p2_eval/ext_fold_assignment.csv": "35640cc22ad92cc6e3dd346f0f325f8c7890df3d",
+    "docs/paper2_evaluation_protocol.md": "14ee2374d374f9f8f16d8e6d471e52ec48d0b991",
+    "src/p2_run_evaluation.py": "d39df3bcc35cf1a428bfeaebfb71c1c3ce4c02c4"
+  },
+  "versions": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.0"
+  }
+}
