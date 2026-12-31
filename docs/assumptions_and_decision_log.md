@@ -901,3 +901,17 @@ Unweighted mean (sample SD) across folds: precision 0.783 (0.191), recall 0.602 
 **Logged by:** Project owner
 
 ---
+
+## Log Entry 032 - Paper 2 Evaluation Protocol Frozen
+
+**Date:** 2026-12-31 (document date; the Git commit timestamp is the verifiable record)
+
+**Context:** Entries 029 and 030 require an evaluation protocol before any model is fitted under the selected design.
+
+**Decision:** docs/paper2_evaluation_protocol.md (version 1.0) is frozen on this commit. The F0 leave-one-presence-cell-out design stays primary. Because it tests only 15 of the 133 background records, a secondary design that tests every record once is added. It was specified after F0 and before any model was fitted under either design.
+
+**Next:** implement the runner, generate and commit the secondary fold file, then commit the runner before running it.
+
+**Logged by:** Project owner
+
+---
