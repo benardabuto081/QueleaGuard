@@ -969,3 +969,22 @@ Unweighted mean (sample SD) across folds: precision 0.783 (0.191), recall 0.602 
 **Logged by:** Project owner
 
 ---
+
+## Log Entry 036 - Paper 1 Licence Review, Part 3: Remaining Sources and Release Structure
+
+**Date:** 2026-12-31 (document date; the Git commit timestamp is the verifiable record)
+
+**Findings:**
+- CHIRPS 2.0: public domain.
+- ERA5-Land: CC BY 4.0; requires Copernicus attribution and citation of the catalogue entry.
+- MODIS products from LP DAAC: no restrictions on reuse, sale or redistribution.
+- AFCD: used only as a cross-check; no values are in the dataset.
+- The permission request to CIAT (Entry 035) has been sent; no reply is recorded yet.
+
+**Decision (release structure):** (1) a core table under CC BY-NC 4.0; (2) dist_to_water_m and within_scheme_boundary in a separate file under ODbL 1.0, joined by record_key; (3) elevation_m and slope_deg in a separate file whose terms depend on CIAT's reply or a change of source.
+
+**Open:** dist_to_water_m also uses HydroRIVERS, so the HydroSHEDS licence agreement must be read to confirm that the combined value can be released under ODbL.
+
+**Logged by:** Project owner
+
+---
