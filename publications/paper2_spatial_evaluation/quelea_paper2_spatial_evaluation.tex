@@ -1,0 +1,219 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+
+\hypersetup{
+  pdftitle={When the evaluation design changes the conclusion: spatial validation of Red-billed Quelea occurrence models in Ahero, Kenya},
+  pdfauthor={Bernard Abuto},
+  pdfkeywords={spatial cross-validation, presence-only data, target-group background, pooled AUC, species distribution modelling, Quelea quelea}
+}
+
+\title{When the evaluation design changes the conclusion:\\spatial validation of Red-billed Quelea occurrence\\models in Ahero, Kenya}
+\author{Bernard Abuto\\[2pt]
+\normalsize Independent Researcher, Kisumu, Kenya\\
+\normalsize \href{mailto:benardabuto081@gmail.com}{benardabuto081@gmail.com}\\
+\normalsize ORCID: \href{https://orcid.org/0009-0006-5702-4822}{0009-0006-5702-4822}}
+\date{\normalsize Preprint, not peer reviewed\\1 January 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We ask how well machine learning models can distinguish recorded Red-billed Quelea (\textit{Quelea quelea}) occurrences from target-group background records around the Ahero Rice Irrigation Scheme, Kenya, and whether rice variables add to that ability. The data are 133 presence and 133 background records in 93 grid cells. Logistic regression, random forest and gradient boosting were fitted to five nested predictor sets and evaluated under a frozen protocol. The primary design leaves out one presence-bearing cell at a time. Under it, the environmental logistic regression model was not shown to be better than chance (cell-weighted AUC 0.39, 95\% interval 0.20--0.61), and the effect of adding rice variables was inconclusive. A secondary design that also tests the 118 background records the primary design never tests gave 0.81 (0.73--0.88), and random cross-validation gave 0.83. A post hoc split shows that the same secondary-design predictions score 0.39 against the background tested in the primary design and 0.86 against the added background, whose median elevation is 1575~m against 1134~m for presences. High scores on these data therefore mainly reflect a lowland--highland contrast, not demonstrated discrimination within the area where quelea were recorded. Which background records are tested can matter more than the choice of model.
+\end{abstract}
+
+\textbf{Keywords:} spatial cross-validation; presence-only data; target-group background; pooled AUC; species distribution modelling; \textit{Quelea quelea}
+
+\section{Introduction}
+Models of species occurrence are often judged by cross-validation. When records are spatially clustered, random splits place near-duplicate information in both training and test sets, and blocked designs are recommended instead~\cite{roberts2017,ploton2020}. Small, opportunistic datasets add two difficulties: a few sites can hold most of the presences, and background records chosen to mimic observer effort~\cite{phillips2009} may occupy different environments from the presences.
+
+Red-billed Quelea is a recognised pest of cereal crops in sub-Saharan Africa. We study recorded occurrence around one Kenyan irrigation scheme. The target throughout is the separation of presence records from background records of other bird species. It is not occupancy, abundance, infestation or crop damage.
+
+We ask: (i) can recorded occurrence be separated from background better than chance under site-aware validation; (ii) do rice variables add to environmental variables, and environmental variables to rice variables; and (iii) how much does the conclusion depend on the evaluation design?
+
+\section{Data}
+The dataset is published~\cite{dataset} and described in a companion preprint~\cite{descriptor}. Occurrence records come from GBIF~\cite{gbif}. Background records are other bird records matched to the calendar months of the presences. Two grid cells hold 60 and 27 of the 133 presences.
+
+All models use subsets of four predictor groups:
+\begin{itemize}
+  \item \textbf{S}, spatial: latitude and longitude.
+  \item \textbf{E}, environment: 30-day rainfall; 7-day means of midday temperature, dewpoint and wind speed; NDVI; elevation; slope; distance to water.
+  \item \textbf{R}, rice: rice share within 1000~m and distance to the nearest rice pixel.
+  \item \textbf{T}, season: three indicator variables.
+\end{itemize}
+The nested models are M0 = S, M1 = S+E, M2 = S+R, M3 = S+E+R and M4 = S+E+R+T. Rice variables are computed at the record coordinates; most environmental variables are computed for the grid cell.
+
+\section{Methods}
+\subsection{Models}
+We used scikit-learn~\cite{sklearn} with fixed settings and no hyperparameter search: L2-penalised logistic regression (LR; $C=1$, predictors standardised on the training fold), random forest~\cite{breiman2001} (RF; 500 trees, square-root feature sampling, minimum leaf size 5) and gradient boosting~\cite{friedman2001} (GB; 200 trees, learning rate 0.05, depth 2). The random seed was 42.
+
+\subsection{Choosing the evaluation design}
+Before any comparison, candidate designs were screened using record counts only: cell-grouped $K$-fold ($K=4,5,6,8$), square blocks (10, 20 and 40~km) and leave-one-presence-cell-out, each with exclusion buffers of 0, 2, 5, 10 and 20~km. Feasibility required, per test fold, at least 3 presence cells, at least 10 background records, a loss of at most 30\% of training presences to the buffer, and no cell supplying more than half of the fold's presences, with an exemption for the fold holding the largest cell. No grouped or block design was feasible at any buffer. The pre-specified fallback was leave-one-presence-cell-out without a buffer, with the background criterion applied to the pooled test set.
+
+\subsection{Designs}
+\textbf{P (primary).} Twenty folds, one per presence-bearing cell, with predictions pooled. P tests all 133 presences but only 15 background records, from 8 cells. The other 118 background records are used only for training.
+
+\textbf{EXT (secondary).} Each background-only cell is assigned to the fold of the nearest presence record, so all 266 records are tested once and no cell is split. EXT was added after the screening and before any model was fitted under either design.
+
+\subsection{Metric, uncertainty and decision rules}
+The primary metric is pooled out-of-fold ROC-AUC in which each presence record is weighted by the inverse of the number of presences in its cell, so that presence cells count equally. Intervals are 95\% percentile intervals from 2,000 cluster bootstrap replicates, resampling cells, with predictions held fixed.
+
+Verdicts were reserved for LR under design P. M1 was judged better than chance if its lower interval bound exceeded 0.5. For M3$-$M1 and M3$-$M2, a difference was ``improved'' if it was at least 0.05 with an interval above zero, ``not improved'' if the upper bound was below 0.05, and ``inconclusive'' otherwise. All other comparisons are exploratory. No adjustment for multiple comparisons was made.
+
+\subsection{Protocol history and amendment}
+The protocol and code were committed to the public repository before the run. It was not blind to the data: an earlier five-fold baseline and its audit had been seen.
+
+Testing the code on random predictors, with the real labels and cells, showed pooled AUC far below 0.5. Holding out a presence-rich cell lowers the presence share of the training set, and so lowers the scores given to the held-out presences. This pooling bias is known~\cite{parker2007}. Amendment~1, made before any model was fitted to the real predictors, weights the two classes equally in every training fold. On noise predictors, mean unweighted AUC for LR rose from 0.36 to 0.49 under P and from 0.28 to 0.48 under EXT. Some downward bias remained for RF (0.44 and 0.43 unweighted; 0.49 and 0.51 cell-weighted). The code for this noise test was not committed.
+
+\subsection{Sensitivity analyses and importance}
+Pre-specified analyses were: buffers of 2--20~km under P; down-weighting of repeated coordinate--date records; 500~m and 2000~m rice radii; records from 2020 onwards; and random stratified 10-fold cross-validation of M1 over 20 seeds. Grouped permutation importance was computed for M4 on held-out predictions, permuting groups of related predictors together (50 permutations).
+
+\section{Results}
+\subsection{Pre-specified verdicts}
+Table~\ref{tab:verdicts} gives the verdicts under P, with the same quantities under EXT.
+
+\begin{table}[!htbp]
+\centering
+\caption{Logistic regression: cell-weighted AUC and differences, with 95\% intervals. Verdicts apply to P; EXT is reported beside it.}
+\label{tab:verdicts}
+\begin{tabular}{@{}llrll@{}}
+\toprule
+Design & Quantity & Value & 95\% interval & Result \\
+\midrule
+P & M1 against chance & 0.39 & 0.20 to 0.61 & not shown \\
+P & M3 $-$ M1 (add rice) & 0.10 & $-$0.003 to 0.24 & inconclusive \\
+P & M3 $-$ M2 (add environment) & $-$0.14 & $-$0.34 to 0.04 & not improved \\
+\midrule
+EXT & M1 against chance & 0.81 & 0.73 to 0.88 & above chance \\
+EXT & M3 $-$ M1 (add rice) & 0.02 & $-$0.02 to 0.06 & inconclusive \\
+EXT & M3 $-$ M2 (add environment) & 0.05 & $-$0.03 to 0.14 & inconclusive \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{All models}
+Under P no model exceeded 0.66, and most were near 0.5 (Table~\ref{tab:all}). Under EXT most exceeded 0.75. For RF and GB under EXT, coordinates alone (M0, 0.81) scored about as high as the full environmental sets.
+
+\begin{table}[!htbp]
+\centering
+\caption{Cell-weighted AUC (95\% interval) for all models.}
+\label{tab:all}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Model & LR & RF & GB \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Design P}} \\
+M0 (S) & 0.34 (0.20--0.51) & 0.55 (0.35--0.80) & 0.60 (0.45--0.78) \\
+M1 (S+E) & 0.39 (0.20--0.61) & 0.41 (0.22--0.62) & 0.38 (0.20--0.58) \\
+M2 (S+R) & 0.63 (0.49--0.80) & 0.60 (0.45--0.81) & 0.66 (0.52--0.84) \\
+M3 (S+E+R) & 0.49 (0.32--0.69) & 0.50 (0.31--0.74) & 0.48 (0.30--0.68) \\
+M4 (S+E+R+T) & 0.56 (0.38--0.77) & 0.50 (0.31--0.73) & 0.50 (0.29--0.72) \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Design EXT}} \\
+M0 (S) & 0.58 (0.46--0.70) & 0.81 (0.72--0.89) & 0.81 (0.72--0.89) \\
+M1 (S+E) & 0.81 (0.73--0.88) & 0.82 (0.75--0.89) & 0.75 (0.66--0.84) \\
+M2 (S+R) & 0.77 (0.66--0.87) & 0.80 (0.70--0.89) & 0.82 (0.73--0.90) \\
+M3 (S+E+R) & 0.83 (0.74--0.90) & 0.84 (0.76--0.90) & 0.80 (0.72--0.88) \\
+M4 (S+E+R+T) & 0.84 (0.76--0.91) & 0.85 (0.79--0.91) & 0.81 (0.73--0.90) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Under P, LR gained 0.29 (0.11--0.50) from adding rice to coordinates (M2$-$M0). This is exploratory and should be read with care: M0 itself was below 0.5, and the interval for M2 includes 0.5. Adding environmental predictors lowered scores for RF and GB under P (M1$-$M0: $-$0.15 and $-$0.22, intervals below zero).
+
+\subsection{Random cross-validation}
+Random cross-validation of M1 averaged 0.83 (LR), 0.88 (RF) and 0.84 (GB). These exceed P by 0.45--0.47 but EXT by only 0.03--0.09. The large gap to P is therefore not a measure of spatial leakage alone, because P scores a different set of background records.
+
+\subsection{Which background is tested (post hoc)}
+This analysis was not pre-specified. The median elevation is 1134~m for presences, 1144~m for the 15 background records tested under P and 1575~m for the 118 added by EXT. We scored the EXT predictions separately against each background set (Figure~\ref{fig:split}). For LR M1 the AUC was 0.39 against the first and 0.86 against the second. The same pattern held for RF (0.36 and 0.88) and GB (0.34 and 0.81). Because both scores come from the same fitted models, the difference is due to which records are scored, not to how the models were trained.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\textwidth, height=6.2cm, ybar, bar width=7pt,
+  ymin=0, ymax=1, ylabel={Cell-weighted AUC},
+  symbolic x coords={M0,M1,M2,M3,M4}, xtick=data, enlarge x limits=0.12,
+  legend style={at={(0.5,-0.15)},anchor=north,legend columns=2,draw=none},
+  ymajorgrids, extra y ticks={0.5}, extra y tick labels={},
+  extra y tick style={grid style={black,dashed}}
+]
+\addplot coordinates {(M0,0.33) (M1,0.39) (M2,0.64) (M3,0.48) (M4,0.54)};
+\addplot coordinates {(M0,0.61) (M1,0.86) (M2,0.79) (M3,0.87) (M4,0.88)};
+\legend{Against 15 background tested in P, Against 118 added background}
+\end{axis}
+\end{tikzpicture}
+\caption{Logistic regression predictions from design EXT, scored against two background sets (post hoc). The dashed line marks 0.5.}
+\label{fig:split}
+\end{figure}
+
+\subsection{Sensitivity analyses}
+Removing the two dominant cells changed LR M1 under P from 0.39 to 0.36. With buffers of 2, 5, 10 and 20~km it scored 0.39, 0.39, 0.44 and 0.44; 1, 2, 3 and 11 of the 20 folds, respectively, exceeded the 30\% buffer-cost limit. The rice radius made little difference (M3 under P: 0.47--0.51 across algorithms).
+
+For M3$-$M1 under P, the interval lay above zero with repeated records down-weighted (0.10; 0.001--0.23), with recent records only (0.14; 0.05--0.22) and with a 2~km buffer (0.17; 0.03--0.32), but not with buffers of 5, 10 or 20~km. These analyses carry no verdict.
+
+\subsection{Variable importance}
+Under EXT, permuting terrain lowered AUC most (0.16--0.18). Under P, permuting terrain or water \emph{raised} AUC (by 0.04--0.09 and 0.04--0.10), meaning these predictors hurt on the records tested, while rice had the largest positive drop (0.10--0.12). Importance describes the fitted models and is not evidence of ecological causation.
+
+\section{Discussion}
+The same data and models support two different statements: ``AUC above 0.8'' and ``not shown to beat chance''. The difference lies mainly in which background records are scored. Separating lowland presences from highland background is a real property of these records, but it may reflect where people recorded birds as much as where quelea occur, and it does not show where within the lowland quelea are likely to be recorded.
+
+Three practical points follow for small presence--background studies. First, report which background records are actually tested; a design that holds out presence sites can leave most of the background untested. Second, score results separately for background that resembles the presences. Third, check pooled cross-validation on random predictors: here it exposed a bias that would have distorted the results.
+
+For rice, the evidence is suggestive at most. The confirmatory comparison was inconclusive, and the supporting patterns come from exploratory or sensitivity analyses.
+
+\section{Limitations}
+\begin{itemize}
+  \item P rests on 15 background records in 8 cells, and its intervals are wide. ``Not shown'' does not mean there is no signal.
+  \item EXT is confounded by elevation and was added after the design screening.
+  \item Two cells hold 65\% of the presences.
+  \item Without a buffer, neighbouring cells remain in training.
+  \item The bootstrap does not refit models, so intervals understate uncertainty.
+  \item Hyperparameters were not tuned.
+  \item The records are opportunistic and from one landscape; nothing here supports transfer, forecasting or damage estimation.
+\end{itemize}
+
+\section{Conclusion}
+Under the pre-specified primary design, recorded quelea occurrence around Ahero was not shown to be separable from background using environmental predictors. Higher scores from a design testing all records, and from random cross-validation, are driven largely by higher-elevation background. Better evidence needs more background and presence records from comparable terrain, ideally from complete checklists.
+
+\section*{Data and code availability}
+Dataset: \doi{10.5281/zenodo.25860576}. GBIF derived dataset: \doi{10.15468/dd.abqxmb}. Code, protocol, decision log and all outputs: \url{https://github.com/benardabuto081/QueleaGuard}. The main run is in \nolinkurl{reports/p2_eval/P_20261231T191723Z_33e3113}; the post hoc analysis is reproduced by \nolinkurl{src/p2_posthoc.py}.
+
+\section*{Use of AI tools}
+An AI assistant (Claude, Anthropic) was used to help design the analysis, write code and draft the manuscript. The author ran the analyses, reviewed the work and takes responsibility for its content.
+
+\section*{Funding and competing interests}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors. The author declares no competing interests.
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{dataset} Abuto, B. (2027). An integrated geospatial dataset for modelling Red-billed Quelea occurrence in Ahero, Kenya (Version 1.0) [Dataset]. Zenodo. \doi{10.5281/zenodo.25860576}
+\bibitem{descriptor} Abuto, B. (2027). An integrated geospatial dataset for modelling Red-billed Quelea occurrence in Ahero, Kenya [Preprint]. Zenodo. \doi{10.5281/zenodo.25861618}
+\bibitem{gbif} GBIF.org (1 January 2027). Filtered export of GBIF occurrence data. Derived dataset. \doi{10.15468/dd.abqxmb}
+\bibitem{roberts2017} Roberts, D.R. et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. \textit{Ecography} 40, 913--929. \doi{10.1111/ecog.02881}
+\bibitem{ploton2020} Ploton, P. et al. (2020). Spatial validation reveals poor predictive performance of large-scale ecological mapping models. \textit{Nature Communications} 11, 4540. \doi{10.1038/s41467-020-18321-y}
+\bibitem{phillips2009} Phillips, S.J. et al. (2009). Sample selection bias and presence-only distribution models. \textit{Ecological Applications} 19, 181--197.
+\bibitem{parker2007} Parker, B.J., G\"unter, S. and Bedo, J. (2007). Stratification bias in low signal microarray studies. \textit{BMC Bioinformatics} 8, 326. \doi{10.1186/1471-2105-8-326}
+\bibitem{sklearn} Pedregosa, F. et al. (2011). Scikit-learn: machine learning in Python. \textit{Journal of Machine Learning Research} 12, 2825--2830.
+\bibitem{breiman2001} Breiman, L. (2001). Random forests. \textit{Machine Learning} 45, 5--32.
+\bibitem{friedman2001} Friedman, J.H. (2001). Greedy function approximation: a gradient boosting machine. \textit{Annals of Statistics} 29, 1189--1232.
+\end{thebibliography}
+
+\end{document}
