@@ -1,0 +1,180 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{textcomp}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+
+\hypersetup{
+  pdftitle={An integrated geospatial dataset for modelling Red-billed Quelea occurrence in Ahero, Kenya},
+  pdfauthor={Bernard Abuto},
+  pdfkeywords={presence-only data, target-group background, species distribution modelling, rice, bird pest, spatial cross-validation, GBIF}
+}
+
+\title{An integrated geospatial dataset for modelling\\Red-billed Quelea occurrence in Ahero, Kenya}
+\author{Bernard Abuto\\[2pt]
+\normalsize Independent Researcher, Kisumu, Kenya\\
+\normalsize \href{mailto:benardabuto081@gmail.com}{benardabuto081@gmail.com}}
+\date{\normalsize Preprint (data descriptor), not peer reviewed\\1 January 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent This dataset links opportunistic records of the Red-billed Quelea (\textit{Quelea quelea}) around the Ahero Rice Irrigation Scheme, western Kenya, with environmental variables. It holds 266 records: 133 quelea presences and 133 background records, which are records of other bird species drawn as an approximate target-group background. Records date from November 2000 to July 2026 and fall in 93 cells of a 5.5~km grid. Each record carries rainfall, weather, vegetation, rice cover, terrain and water-distance variables. Background records are not observed absences. The data suit studies of recorded occurrence, sampling bias and model evaluation with small, clustered samples.
+\end{abstract}
+
+\textbf{Keywords:} presence-only data; target-group background; species distribution modelling; rice; bird pest; spatial cross-validation; GBIF
+
+\section*{Specifications table}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}L@{}}
+\toprule
+Item & Description \\
+\midrule
+Subject & Ecology \\
+Specific subject area & Occurrence of an agricultural bird pest in an irrigated rice landscape \\
+Type of data & Tables (CSV), grid geometry (GeoJSON) \\
+Data collection & GBIF occurrence API; environmental values extracted from public gridded products with Python \\
+Data source location & Within 50~km of the Ahero Rice Irrigation Scheme, Kenya \\
+Data accessibility & Zenodo, version 1.0, \doi{10.5281/zenodo.25860576} (\url{https://zenodo.org/records/25860576}) \\
+Related research article & None \\
+\bottomrule
+\end{tabularx}
+
+\section{Value of the data}
+\begin{itemize}
+  \item The records are already joined to environmental variables, with the definition of every column documented.
+  \item Licences are recorded for each occurrence record.
+  \item The presence records are strongly clustered and the background differs in elevation from the presences, which makes the data a useful test case for evaluation design and sampling bias.
+  \item The sampling rules and known weaknesses are documented, so users can judge which uses the data support.
+\end{itemize}
+
+\section{Background}
+Red-billed Quelea is a recognised pest of cereal crops in sub-Saharan Africa. Occurrence data for particular irrigation schemes are sparse and come mainly from opportunistic observation. This dataset was compiled to study how recorded quelea occurrence around Ahero relates to the environment, and how far that relationship can be evaluated with the records available.
+
+\section{Data description}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.35\textwidth}L>{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
+\toprule
+File & Contents & Licence \\
+\midrule
+\nolinkurl{core.csv} & 266 records with coordinates, dates, weather, vegetation and rice variables, and record licences & CC BY-NC 4.0 \\
+\nolinkurl{osm/osm_derived.csv} & Distance to water and scheme-boundary flag & ODbL 1.0 \\
+\nolinkurl{osm/analysis_grid.geojson} & Analysis grid & ODbL 1.0 \\
+\nolinkurl{terrain/terrain.csv} & Elevation and slope & CC BY-NC 4.0, with CIAT permission \\
+\nolinkurl{data_dictionary.csv} & Unit and definition of every column & CC BY-NC 4.0 \\
+\nolinkurl{gbif_dataset_counts.csv} & Records per GBIF source dataset & CC BY-NC 4.0 \\
+\nolinkurl{README.md} & File guide, cautions and attributions & CC BY-NC 4.0 \\
+\bottomrule
+\end{tabularx}
+
+The three data tables join on \texttt{record\_key}. Table~\ref{tab:summary} compares the two classes.
+
+\begin{table}[ht]
+\centering
+\caption{Records by class.}
+\label{tab:summary}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Property & Presence & Background \\
+\midrule
+Records & 133 & 133 \\
+Grid cells & 20 & 81 \\
+First record & 3 November 2000 & 21 February 2001 \\
+Last record & 21 March 2026 & 4 July 2026 \\
+Long rains (Mar--May) & 34 & 43 \\
+Dry cool (Jun--Sep) & 39 & 43 \\
+Short rains (Oct--Dec) & 33 & 19 \\
+Dry hot (Jan--Feb) & 27 & 28 \\
+Median elevation (m) & 1134 & 1544 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Eight cells contain both classes. Two cells hold 87 of the 133 presences (60 and 27).
+
+\section{Experimental design, materials and methods}
+\subsection{Study area and grid}
+The OpenStreetMap polygon of the Ahero scheme was buffered by 50~km in UTM zone 36S and tiled into 5.5~km square cells, giving 328 cells.
+
+\subsection{Presence records}
+Quelea records were retrieved through the GBIF occurrence API (161 records). Of these, 145 fell in the grid and 133 of those dated from 2000 onwards were retained.
+
+\subsection{Background records}
+Records of birds (class Aves) were retrieved from GBIF for each month of the 16 years in which presences occurred, giving 2,371 records with a near-even month distribution. Quelea records were removed, as were records sharing a grid cell and date with a quelea presence. The pool was thinned to at most five records per cell. A total of 133 records was then drawn at random (seed 42), matching the number of presences in each calendar month. This follows the target-group idea of Phillips et al.~\cite{phillips2009} but uses single occurrence records, not complete checklists.
+
+\subsection{Environmental variables}
+\begin{itemize}
+  \item \textbf{Rainfall:} CHIRPS 2.0 daily values~\cite{funk2015} at the cell centre, summed over 7, 30 and 91 days ending on the observation date. The 91-day column is named \texttt{rainfall\_90d}.
+  \item \textbf{Weather:} ERA5-Land~\cite{era5land} 2~m temperature, 2~m dewpoint and 10~m wind speed at 12:00 UTC at the cell centre, on the observation date and averaged over 7 days.
+  \item \textbf{Vegetation:} the latest good-quality MODIS MOD13Q1.061 NDVI composite~\cite{didan2021} starting on or before the observation date, and its difference from the cell's mean for that calendar month.
+  \item \textbf{Rice:} share of rice pixels within 500, 1000 and 2000~m of the record, and distance to the nearest rice pixel, from the 2023 map of Jiang et al.~\cite{jiangdata,jiangpaper}.
+  \item \textbf{Terrain:} CGIAR-CSI SRTM v4.1 elevation and slope at the cell-centre pixel~\cite{jarvis2008}.
+  \item \textbf{Water:} distance from the cell centre to the nearest HydroRIVERS reach~\cite{lehner2013} or to Lake Victoria as mapped in OpenStreetMap.
+\end{itemize}
+
+\subsection{Licences}
+Record licences were read from GBIF: 172 records are CC BY 4.0, 90 CC BY-NC 4.0 and 4 CC0. For 45 records whose keys no longer resolve, the licence of their GBIF dataset was assigned (CC BY 4.0); the \texttt{licence\_basis} column marks them.
+
+\section{Limitations}
+\begin{itemize}
+  \item The records are opportunistic. They show where and when birds were reported, not abundance, occupancy or crop damage.
+  \item Background records are not absences.
+  \item Background records lie on higher ground than presences (median 1544~m against 1134~m). A model can score well by separating these without distinguishing locations within the lowland.
+  \item None of the 133 background records falls in a cell that intersects the scheme boundary, against 28 presences. Only 6 of the 429 background candidates did.
+  \item The rice map describes 2023 and is applied to records of all years.
+  \item Weather values are single daily readings, not daily means.
+  \item NDVI composite age is not capped and reaches 267 days where cloud or quality filtering removed recent composites.
+  \item Two background records with month-only dates were assigned to the first day of the month.
+  \item Some GBIF record keys no longer resolve.
+\end{itemize}
+
+\section*{Ethics statement}
+The work used existing public records and satellite or modelled products. It involved no experiments on humans or animals and no data collected from social media.
+
+\section*{Author contributions}
+Bernard Abuto: conceptualisation, methodology, software, data curation, writing.
+
+\section*{Acknowledgements and funding}
+\textbf{Acknowledgements:} None.
+
+\textbf{Funding:} This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Declaration of competing interests}
+The author declares that there are no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data and code availability}
+\textbf{Data:} Abuto, B. (2027). \textit{An integrated geospatial dataset for modelling Red-billed Quelea occurrence in Ahero, Kenya} (Version 1.0) [Dataset]. Zenodo. \url{https://doi.org/10.5281/zenodo.25860576}
+
+\textbf{Code:} \url{https://github.com/benardabuto081/QueleaGuard}
+
+\textbf{GBIF derived-dataset citation:} Derived dataset GBIF.org (1 January 2027) Filtered export of GBIF occurrence data \url{https://doi.org/10.15468/dd.abqxmb}
+
+The files contain modified Copernicus Climate Change Service information, and data \textcopyright{} OpenStreetMap contributors. Elevation and slope are published with permission from the International Center for Tropical Agriculture (CIAT), derived from the CGIAR-CSI SRTM database~\cite{jarvis2008}. Distance to water incorporates data from the HydroSHEDS version 1 database, \textcopyright{} World Wildlife Fund, Inc. (2006--2013), used under licence; the full statement is in the dataset README.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{funk2015} Funk, C. et al. (2015). The climate hazards infrared precipitation with stations. \textit{Scientific Data} 2, 150066. \doi{10.1038/sdata.2015.66}
+\bibitem{era5land} Mu\~noz Sabater, J. (2019). ERA5-Land hourly data. Copernicus Climate Data Store. \doi{10.24381/cds.e2161bac}
+\bibitem{didan2021} Didan, K. (2021). MOD13Q1 version 061. NASA LP DAAC. \doi{10.5067/MODIS/MOD13Q1.061}
+\bibitem{jiangdata} Jiang, J. et al. (2024). 20~m Africa rice distribution map in 2023. Zenodo. \doi{10.5281/zenodo.13729353}
+\bibitem{jiangpaper} Jiang, J. et al. (2025). The 20~m Africa rice distribution map of 2023. \textit{Earth System Science Data} 17, 1781--1805. \doi{10.5194/essd-17-1781-2025}
+\bibitem{jarvis2008} Jarvis, A. et al. (2008). Hole-filled SRTM for the globe, version 4. CGIAR-CSI. \url{https://srtm.csi.cgiar.org}
+\bibitem{lehner2013} Lehner, B. and Grill, G. (2013). Global river hydrography and network routing. \textit{Hydrological Processes} 27, 2171--2186. \doi{10.1002/hyp.9740}
+\bibitem{phillips2009} Phillips, S.J. et al. (2009). Sample selection bias and presence-only distribution models. \textit{Ecological Applications} 19, 181--197.
+\end{thebibliography}
+
+\end{document}

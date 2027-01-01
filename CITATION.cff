@@ -7,10 +7,19 @@ authors:
     family-names: "Abuto"
 repository-code: "https://github.com/benardabuto081/QueleaGuard"
 license: MIT
-abstract: "Research code for modelling recorded occurrence of Red-billed Quelea (Quelea quelea) in the Ahero landscape, Kisumu County, Kenya, from opportunistic occurrence records and environmental, agricultural and geospatial data, including a frozen audit of the baseline spatial cross-validation. The dataset and any model are not covered by the software licence and have no licence yet."
+abstract: "Research code for modelling recorded occurrence of Red-billed Quelea (Quelea quelea) in the Ahero landscape, Kisumu County, Kenya, from opportunistic occurrence records and environmental, agricultural and geospatial data, including a frozen audit of the baseline spatial cross-validation. The published dataset is licensed separately from the software."
 keywords:
   - Quelea quelea
   - species distribution modelling
   - presence-only data
   - spatial cross-validation
   - Kenya
+references:
+  - type: dataset
+    title: "An integrated geospatial dataset for modelling Red-billed Quelea occurrence in Ahero, Kenya"
+    authors:
+      - given-names: Bernard
+        family-names: Abuto
+    year: 2027
+    version: "1.0"
+    doi: 10.5281/zenodo.25860576
