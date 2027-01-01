@@ -988,3 +988,17 @@ Unweighted mean (sample SD) across folds: precision 0.783 (0.191), recall 0.602 
 **Logged by:** Project owner
 
 ---
+
+## Log Entry 037 - Paper 1 Release: CIAT Permission and HydroSHEDS Terms
+
+**Date:** 2027-01-01 (document date; the Git commit timestamp is the verifiable record)
+
+**Findings:**
+- The project owner reports that CIAT approved by email the request recorded in Entry 035. The reply is held by the project owner and is not in this repository.
+- The HydroSHEDS version 1 licence bars distributing its data as a stand-alone product and requires a set attribution statement.
+
+**Decision:** release elevation_m and slope_deg in terrain/terrain.csv under CC BY-NC 4.0 with CIAT acknowledged. Release dist_to_water_m under ODbL with the HydroSHEDS statement in the release README. The release contains no river or elevation source data. Treating the distances as a derived product is the project owner's reading of the licence, not legal advice.
+
+**Logged by:** Project owner
+
+---

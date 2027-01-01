@@ -1,4 +1,4 @@
-"""Build the Paper 1 release files from the frozen dataset (decision log Entry 036).
+"""Build the Paper 1 release files from the frozen dataset (decision log Entries 036 and 037).
 
 Usage: python src/p1_build_release.py
 """
@@ -71,7 +71,7 @@ def readme(data, licences):
     counts = data["presence"].value_counts()
     return f"""# Red-billed Quelea occurrence dataset, Ahero, Kenya
 
-Draft release. Records: {len(data)} ({counts['1']} presence, {counts['0']} target-group background).
+Version 1.0. Records: {len(data)} ({counts['1']} presence, {counts['0']} target-group background).
 
 ## Files
 
@@ -80,7 +80,8 @@ Draft release. Records: {len(data)} ({counts['1']} presence, {counts['0']} targe
 | core.csv | Records and features | CC BY-NC 4.0 |
 | osm/osm_derived.csv | OpenStreetMap-derived columns | ODbL 1.0 |
 | osm/analysis_grid.geojson | Grid cells | ODbL 1.0 |
-| pending/terrain.csv | Elevation and slope | Not for release until permission or a change of source |
+| terrain/terrain.csv | Elevation and slope | CC BY-NC 4.0, released with permission from CIAT |
+| gbif_dataset_counts.csv | Records per GBIF dataset | CC BY-NC 4.0 |
 | data_dictionary.csv | Column definitions | CC BY-NC 4.0 |
 
 Join the tables on record_key.
@@ -100,8 +101,13 @@ Join the tables on record_key.
 - Weather: ERA5-Land, DOI 10.24381/cds.e2161bac. Contains modified Copernicus Climate Change Service information (CC BY 4.0).
 - NDVI: MOD13Q1.061, DOI 10.5067/MODIS/MOD13Q1.061, NASA LP DAAC.
 - Rice: Jiang et al., DOI 10.5281/zenodo.13729353 (CC BY 4.0).
-- Rivers: HydroRIVERS (HydroSHEDS licence agreement).
+- Elevation and slope: derived from the CGIAR-CSI SRTM 90m database v4.1 (Jarvis et al. 2008, https://srtm.csi.cgiar.org), with permission from CIAT.
+- Rivers: HydroRIVERS (Lehner and Grill 2013, DOI 10.1002/hyp.9740).
 - Boundaries and Lake Victoria: (c) OpenStreetMap contributors (ODbL).
+
+## HydroSHEDS statement
+
+This product (dist_to_water_m) incorporates data from the HydroSHEDS version 1 database which is (c) World Wildlife Fund, Inc. (2006-2013) and has been used herein under license. WWF has not evaluated the data as altered and incorporated within this dataset, and therefore gives no warranty regarding its accuracy, completeness, currency or suitability for any particular purpose. Portions of the HydroSHEDS v1 database incorporate data which are the intellectual property rights of (c) USGS (2006-2008), NASA (2000-2005), ESRI (1992-1998), CIAT (2004-2006), UNEP-WCMC (1993), WWF (2004), Commonwealth of Australia (2007), and Her Royal Majesty and the British Crown and are used under license. The HydroSHEDS v1 database and more information are available at https://www.hydrosheds.org. Citation: Lehner, B., Verdin, K., Jarvis, A. (2008). Eos 89(10): 93-94.
 
 ## GBIF records by licence
 
@@ -131,16 +137,18 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "osm").mkdir(parents=True)
-    (OUT / "pending").mkdir()
+    (OUT / "terrain").mkdir()
     core.to_csv(OUT / "core.csv", index=False)
     data[[KEY] + OSM].to_csv(OUT / "osm" / "osm_derived.csv", index=False)
-    data[[KEY] + TERRAIN].to_csv(OUT / "pending" / "terrain.csv", index=False)
+    data[[KEY] + TERRAIN].to_csv(OUT / "terrain" / "terrain.csv", index=False)
+    licences["datasetKey"].value_counts().rename_axis("datasetKey").reset_index(name="count").to_csv(
+        OUT / "gbif_dataset_counts.csv", index=False)
     shutil.copy(GRID, OUT / "osm" / "analysis_grid.geojson")
 
     missing = [c for c in list(data.columns) + list(licences.columns) if c not in DICTIONARY]
     if missing:
         raise SystemExit(f"STOP: columns without a definition: {missing}")
-    files = {c: "osm/osm_derived.csv" for c in OSM} | {c: "pending/terrain.csv" for c in TERRAIN}
+    files = {c: "osm/osm_derived.csv" for c in OSM} | {c: "terrain/terrain.csv" for c in TERRAIN}
     pd.DataFrame(
         [{"column": c, "file": files.get(c, "core.csv"), "unit": u, "definition": d}
          for c, (u, d) in DICTIONARY.items()]
@@ -148,7 +156,7 @@ def main():
     (OUT / "README.md").write_text(readme(data, licences), encoding="utf-8")
 
     joined = read(OUT / "core.csv")
-    for path in (OUT / "osm" / "osm_derived.csv", OUT / "pending" / "terrain.csv"):
+    for path in (OUT / "osm" / "osm_derived.csv", OUT / "terrain" / "terrain.csv"):
         joined = joined.merge(read(path), on=KEY, validate="one_to_one")
     if not joined[list(data.columns)].equals(data):
         raise SystemExit("STOP: the release files do not join back to the frozen dataset")
