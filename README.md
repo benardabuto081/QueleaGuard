@@ -4,7 +4,7 @@
 
 QueleaGuard is an independent, open research project. It combines opportunistic occurrence records with environmental, agricultural and geospatial data to study how well machine-learning models can describe where Red-billed Quelea are recorded in and around the Ahero Rice Irrigation Scheme. The work is organised as three empirical papers and a set of open research artefacts (dataset, model, code); a systematic review is planned later.
 
-**Status:** active research. The dataset is published and the Paper 2 evaluation has been run. No final model has been selected.
+**Status:** version 1.0 complete. The dataset and two preprints are published. No model was selected. Further work would need new data.
 
 ## What the models estimate, and what they do not
 
@@ -20,8 +20,8 @@ QueleaGuard is an independent, open research project. It combines opportunistic 
 | Baseline spatial cross-validation | Audited. Protocol frozen; stages D, M0, R and M1 and the synthesis are complete (decision log Entries 020-027). |
 | Paper 2 evaluation | Run once under a frozen protocol (Entries 032-034). The environment model was not shown to beat chance in the primary design. |
 | Final model | None selected. |
-| Spatial and ecological analyses (Paper 3) | Research directions only; questions, methods and protocol still to be set. |
-| Publications and releases | Dataset published; data descriptor preprint in preparation. Nothing submitted to a journal. |
+| Spatial and ecological analyses (Paper 3) | Not pursued (Entry 038). |
+| Publications and releases | Dataset and two preprints published on Zenodo. Nothing submitted to a journal. |
 
 ## What the audit found
 
@@ -37,9 +37,9 @@ The audit asked what the baseline evaluation can and cannot support. Every state
 
 | Output | Planned destination | Status |
 |---|---|---|
-| Paper 1: dataset and data infrastructure | Zenodo preprint, then Data in Brief | Dataset published; preprint in preparation |
-| Paper 2: machine learning for occurrence modelling, spatial generalisation and environmental drivers | Ecological Informatics | Evaluation run; manuscript not yet written |
-| Paper 3: spatial and ecological analysis of occurrence | African Journal of Ecology | Planned; research questions not yet set |
+| Paper 1: dataset and data infrastructure | Zenodo preprint; Data in Brief possible later | [Preprint published](https://doi.org/10.5281/zenodo.25861618) |
+| Paper 2: spatial validation of occurrence models | Zenodo preprint | [Preprint published](https://doi.org/10.5281/zenodo.25876398) |
+| Paper 3: spatial and ecological analysis of occurrence | None | Not pursued |
 | Systematic review of AI for avian pest monitoring in Africa | Ecological Informatics or Computers and Electronics in Agriculture | Deferred |
 | Research dataset and archived software releases | Zenodo | Dataset v1.0 published; software release not yet archived |
 | Model weights and model card | Hugging Face Model Hub | Planned; no model selected |

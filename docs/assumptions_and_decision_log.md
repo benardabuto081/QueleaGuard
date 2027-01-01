@@ -1002,3 +1002,15 @@ Unweighted mean (sample SD) across folds: precision 0.783 (0.191), recall 0.602 
 **Logged by:** Project owner
 
 ---
+
+## Log Entry 038 - Version 1.0 Closed; No Paper 3
+
+**Date:** 2027-01-01 (document date; the Git commit timestamp is the verifiable record)
+
+**Context:** The Paper 1 preprint (10.5281/zenodo.25861618) and the Paper 2 preprint (10.5281/zenodo.25876398) are published. The post hoc analysis reported in Entry 034 is now reproduced by src/p2_posthoc.py.
+
+**Decision:** the project owner will not write Paper 3. Paper 2 showed that the scores on this dataset are confounded by elevation and did not demonstrate discrimination within the lowland presence area, so an ecological-drivers paper from the same 266 records is not warranted. QueleaGuard version 1.0 is complete unless fresh data are collected.
+
+**Logged by:** Project owner
+
+---
