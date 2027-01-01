@@ -2,7 +2,7 @@
 
 **Machine-learning modelling of Red-billed Quelea (*Quelea quelea*) occurrence in the Ahero landscape, Kisumu County, Kenya**
 
-QueleaGuard is an independent, open research project. It combines opportunistic occurrence records with environmental, agricultural and geospatial data to study how well machine-learning models can describe where Red-billed Quelea are recorded in and around the Ahero Rice Irrigation Scheme. The work is organised as three empirical papers and a set of open research artefacts (dataset, model, code); a systematic review is planned later.
+QueleaGuard is an independent, open research project. It combines opportunistic occurrence records with environmental, agricultural and geospatial data to study how well machine-learning models can describe where Red-billed Quelea are recorded in and around the Ahero Rice Irrigation Scheme. The work is organised as two preprints and a set of open research artefacts (dataset and code).
 
 **Status:** version 1.0 complete. The dataset and two preprints are published. No model was selected. Further work would need new data.
 
